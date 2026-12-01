@@ -1,0 +1,84 @@
+.TH UPS18650-MONITOR 1 "November 2026" "Version 0.1.0" "User Commands"
+.SH NAME
+ups18650-monitor \- monitor UPS-18650 Lite battery telemetry
+.SH SYNOPSIS
+.B ups18650-monitor
+.RI [ options ]
+.SH DESCRIPTION
+.B ups18650-monitor
+is a lightweight battery monitoring utility for the
+UPS-18650 Lite Raspberry Pi uninterruptible power supply.
+
+The utility retrieves battery voltage and state of charge
+from the MAX17040 fuel gauge using the Linux I2C interface.
+
+Measurements are accompanied by a UTC timestamp.
+
+The utility does not modify fuel gauge configuration
+registers or control battery charging.
+.SH OPTIONS
+.TP
+.B --json
+Display battery telemetry as a JSON object.
+.TP
+.B --version
+Display program version and exit.
+.TP
+.B --help
+Display command usage and exit.
+.SH FILES
+.TP
+.I /dev/i2c-1
+Linux I2C device interface.
+.SH HARDWARE
+.TP
+Fuel gauge
+MAX17040
+.TP
+I2C address
+0x36
+.TP
+Voltage register
+0x02
+.TP
+State-of-charge register
+0x04
+.SH PERMISSIONS
+The invoking user must have read and write access to
+/dev/i2c-1, normally through membership in the i2c group.
+.SH EXIT STATUS
+.TP
+.B 0
+Successful execution.
+.TP
+.B 1
+Invalid arguments, device access failure, register
+read failure, or timestamp generation failure.
+.SH EXAMPLES
+Display human-readable battery telemetry:
+.PP
+.nf
+    ups18650-monitor
+.fi
+.PP
+Display machine-readable battery telemetry:
+.PP
+.nf
+    ups18650-monitor --json
+.fi
+.PP
+Extract battery charge percentage using jq:
+.PP
+.nf
+    ups18650-monitor --json | jq -r '.soc'
+.fi
+.SH LIMITATIONS
+Version 0.1.0 does not implement external power detection,
+charging control, continuous monitoring, or automatic
+system shutdown.
+.SH AUTHOR
+K0NEO
+.SH SEE ALSO
+.BR i2cget (8),
+.BR i2cdetect (8),
+.BR jq (1)

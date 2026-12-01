@@ -1,0 +1,6 @@
+/ups18650-monitor
+*.o
+*.core
+*~
+
+/tests/test_battery
